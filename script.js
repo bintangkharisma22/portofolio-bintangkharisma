@@ -64,5 +64,28 @@
     } catch { say('Gagal menyalin. Salin manual ya.'); }
   });
 
+  // Penampil sertifikat
+  const certs = {
+    kelas: { t: 'Admin HR: Pengelola Administrasi Karyawan, Kelas.com', img: 'kelas.jpg', pdf: 'assets/sertifikat/kelas-admin-hr.pdf' },
+    lkbb:  { t: 'Wakil Ketua Pelaksana, LKBB Bimantara Vol. 2', img: 'lkbb.jpg' },
+    pkkmb: { t: 'Koordinator Mentor, PKKMB 2024', img: 'pkkmb.jpg' },
+    ldk:   { t: 'Latihan Dasar Kepemimpinan (LDK), anggota BEM', img: 'ldk-bem.jpg' }
+  };
+  const dlg = $('#viewer');
+  let opener = null;
+  $$('[data-cert]').forEach(b => b.addEventListener('click', () => {
+    const c = certs[b.dataset.cert]; if (!c) return;
+    opener = b;
+    const src = 'assets/sertifikat/' + c.img;
+    $('#v-title').textContent = c.t;
+    $('#v-img').src = src; $('#v-img').alt = 'Sertifikat: ' + c.t;
+    $('#v-open').href = src;
+    const pdf = $('#v-pdf'); pdf.hidden = !c.pdf; if (c.pdf) pdf.href = c.pdf;
+    dlg.showModal();
+  }));
+  $('#v-close').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener('close', () => { if (opener) opener.focus(); });
+
   $('#year').textContent = new Date().getFullYear();
 })();

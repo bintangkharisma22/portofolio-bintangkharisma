@@ -118,3 +118,27 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
   .facts div{flex-direction:row;align-items:center;gap:18px}
   .facts strong{min-width:64px}
 }
+
+/* tambahan: sertifikat */
+.sub{margin:26px 0 0}
+.intro{max-width:32em;margin-bottom:28px}
+.proof{margin-top:14px;font:600 .9rem var(--body);padding:6px 14px;border-radius:999px;border:1.5px solid var(--blue);background:none;color:var(--blue);cursor:pointer}
+.proof:hover{background:var(--blue);color:#fff}
+@media (prefers-color-scheme:dark){.proof:hover{color:#10171F}}
+.certs{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px;max-width:1072px}
+.certs button{display:block;width:100%;text-align:left;padding:0;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer;overflow:hidden;transition:border-color .2s,transform .2s}
+.certs button:hover{border-color:var(--blue);transform:translateY(-2px)}
+.certs img{width:100%;height:auto;aspect-ratio:720/509;object-fit:cover;border-bottom:1px solid var(--line)}
+.cap{display:flex;flex-direction:column;gap:3px;padding:14px 16px 16px}
+.cap strong{font:600 1rem/1.35 var(--head)}
+.cap small{color:var(--muted);font-size:.88rem;line-height:1.4}
+.links b{font-weight:600}
+.viewer{border:0;padding:0;background:var(--card);color:var(--ink);border-radius:16px;width:min(96vw,1100px);max-height:94vh;overflow:auto}
+.viewer::backdrop{background:rgba(10,16,22,.78)}
+.v-bar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 16px;position:sticky;top:0;background:var(--card);border-bottom:1px solid var(--line)}
+.v-bar p{font:600 1rem var(--head)}
+.v-close{font:600 .9rem var(--body);padding:8px 16px;border-radius:999px;border:1.5px solid var(--ink);background:none;color:var(--ink);cursor:pointer}
+.v-close:hover{background:var(--ink);color:var(--bg)}
+.viewer img{width:100%;height:auto;display:block}
+.v-foot{display:flex;gap:20px;flex-wrap:wrap;padding:12px 16px;font-size:.95rem;font-weight:600}
+.v-foot[hidden],.v-foot a[hidden]{display:none}
